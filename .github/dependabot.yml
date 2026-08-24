@@ -1,0 +1,27 @@
+---
+version: 2
+updates:
+  # Keeps the action versions pinned in .github/workflows/ current. Grouped so
+  # a quiet week produces one PR instead of four.
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "chore(deps)"
+
+  # Covers both the Gemfile and the development dependencies declared in
+  # dep-selector-libgecode.gemspec -- Dependabot's bundler ecosystem reads the
+  # gemspec through the Gemfile's `gemspec` directive.
+  - package-ecosystem: bundler
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      ruby-dependencies:
+        patterns: ["*"]
+    commit-message:
+      prefix: "chore(deps)"
